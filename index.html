@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<p> TI trovi in un ospedale abbandonato ci sono 12 postazioni in cui ci sono 8 indizi che sono nelle vecchie camicie con le targhette. Quattro camicie rosse e Quattro camicie bianche e in queste camicie ci sono numeri dispari (camice rosse) e numeri pari (camice blu). Che mettendole insieme comporranno il codice per uscire dall’ospedale.</p>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reparto 13 - Escape Room Ospedale</title>
+    <style>
+        /* Stile generale e colori a tema ospedale abbandonato/thriller */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0d1117;
+            color: #e6edf3;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;header {
+            background: linear-gradient(rgba(13, 17, 23, 0.8), rgba(13, 17, 23, 0.95)), 
+                        url('https://unsplash.com') center/cover;
+            text-align: center;
+            padding: 80px 20px;
+            border-bottom: 3px solid #d90429;
+			<div id="timer">30:00</div>
+			<script> 
+    let tempoRimanente = 30 * 60; // 30 minuti in secondi
+    const displayTimer = document.getElementById('timer');
+	const intervallo = setInterval(() => {
+		let minuti = Math.floor(tempoRimanente / 60);
+		let secondi = tempoRimanente % 60;
+	 // Aggiunge lo zero davanti se i secondi sono meno di 10
+		secondi = secondi < 10 ? '0' + secondi : secondi;
+		displayTimer.textContent = `${minuti}:${secondi}`;
+
+		if (tempoRimanente <= 0) {
+		  clearInterval(intervallo);
+		  alert("Tempo scaduto! Sei rimasto intrappolato nell'ospedale.");
+		} else {
+		  tempoRimanente--;
+		}
+	  }, 1000);
+</script>header h1 {
+            font-size: 3em;
+            color: #ff2a4b;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2em;
+            color: #a8b2d1;
+            max-width: 600px;
+            margin: 0 auto 25px auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #d90429;
+            color: #ffffff;
+            padding: 12px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            text-transform: uppercase;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #ef233c;
+        }
+
+        nav {
+            background-color: #161b22;
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            border-bottom: 1px solid #30363d;
+        }
+
+        nav a {
+            color: #e6edf3;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #ff2a4b;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            margin-bottom: 60px;
+            background-color: #161b22;
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid #30363d;
+        }
+
+        h2 {
+            color: #4ea8de;
+            border-bottom: 2px solid #30363d;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        /* Griglia per le fasi di gioco */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .step-card {
+            background-color: #0d1117;
+            padding: 20px;
+            border-radius: 6px;
+            border-left: 4px solid #d90429;
+        }
+
+        .step-card h3 {
+            color: #ff2a4b;
+            margin-top: 0;
+        }
+
+        /* Tabella dettagli */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #30363d;
+        }
+
+        th {
+            background-color: #0d1117;
+            color: #4ea8de;
+        }
+
+        /* Regole */
+        ul.rules-list {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        ul.rules-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #21262d;
+        }
+
+        ul.rules-list li::before {
+            content: "⚠️ ";
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #010409;
+            color: #8b949e;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Intestazione Principale -->
+    <header>
+        <h1>Reparto 13: Quarantena</h1>
+        <p>Le porte dell'ala psichiatrica del vecchio Sanatorio St. Jude si sono appena chiuse alle vostre spalle. Avete 60 minuti prima che scatti il protocollo di sterilizzazione.</p>
+        <a href="#prenota" class="btn">Prenota la tua sfida</a>
+    </header>
+
+    <!-- Barra di Navigazione -->
+    <nav>
+        <a href="#storia">La Storia</a>
+        <a href="#come-funziona">Come Funziona</a>
+        <a href="#regole">Regole del Reparto</a>
+        <a href="#info">Info & Dettagli</a>
+    </nav>
+
+    <div class="container">
+
+        <!-- Sezione Storia -->
+        <section id="storia">
+            <h2>🏥 La Storia del Sanatorio</h2>
+            <p>
+                Nel 1984, il <strong>Reparto 13</strong> dell'ospedale St. Jude fu sigillato improvvisamente a causa di un esperimento medico andato fuori controllo. 
+                Voi fate parte di una squadra di ispettori inviati a recuperare le cartelle cliniche segrete del Dottor Vance. 
+                Ma qualcosa è ancora attivo là dentro... e la porta d'uscita si è bloccata automaticamente.
+            </p>
+        </section>
+
+        <!-- Sezione Come Funziona -->
+        <section id="come-funziona">
+            <h2>🔍 Come Funziona il Gioco</h2>
+            <p>Affrontare l'escape room è semplice, ma richiede sangue freddo e spirito di squadra. Ecco i 4 passaggi chiave:</p>
+            
+            <div class="steps-grid">
+                <div class="step-card">
+                    <h3>1. Il Briefing</h3>
+                    <p>All'arrivo, un nostro Game Master vi accoglierà, vi spiegherà le regole di sicurezza e vi introdurrà nella trama prima di farvi entrare nel reparto.</p>
+                </div>
+                <div class="step-card">
+                    <h3>2. Esplorazione</h3>
+                    <p>Cercate indizi nascosti tra lettini, armadietti dei medicinali, radiografie e provette. Ogni dettaglio può essere fondamentale.</p>
+                </div>
+                <div class="step-card">
+                    <h3>3. Enigmi e Codici</h3>
+                    <p>Collaborate per risolvere rompicapi logici, aprire lucchetti, decifrare diagnosi mediche e riattivare i sistemi elettrici dell'ospedale.</p>
+                </div>
+                <div class="step-card">
+                    <h3>4. La Fuga</h3>
+                    <p>Avete esattamente <strong>60 minuti</strong> per trovare l'antidoto, sbloccare la porta blindata e uscire prima che il tempo scada.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sezione Regole -->
+        <section id="regole">
+            <h2>📋 Regole del Reparto</h2>
+            <ul class="rules-list">
+                <li><strong>Niente forza fisica:</strong> Tutto si apre con l'ingegno, mai forzando porte, cassetti o apparecchiature mediche.</li>
+                <li><strong>Aiuti dal Game Master:</strong> Sarete costantemente monitorati tramite telecamere. Se restate bloccati, potrete chiedere indizi tramite l'interfono del reparto.</li>
+                <li><strong>Vietati telefoni e torce:</strong> Dovrete affidarvi solo alla vostra vista e agli strumenti che troverete nella stanza.</li>
+                <li><strong>Lavoro di squadra:</strong> Dividetevi i compiti e comunicate ad alta voce ogni oggetto o codice trovato.</li>
+            </ul>
+        </section>
+
+        <!-- Sezione Dettagli Tecnici -->
+        <section id="info">
+            <h2>📊 Scheda Tecnica della Stanza</h2>
+            <table>
+                <tr>
+                    <th>Caratteristica</th>
+                    <th>Dettaglio</th>
+                </tr>
+                <tr>
+                    <td><strong>Durata del gioco</strong></td>
+                    <td>60 Minuti (più 15 minuti di briefing iniziale)</td>
+                </tr>
+                <tr>
+                    <td><strong>Numero giocatori</strong></td>
+                    <td>Da 2 a 6 persone</td>
+                </tr>
+                <tr>
+                    <td><strong>Difficoltà</strong></td>
+                    <td>⭐⭐⭐⭐☆ (4/5 - Intermedio / Esperto)</td>
+                </tr>
+                <tr>
+                    <td><strong>Genere</strong></td>
+                    <td>Thriller / Investigativo / Suspense (nessun attore dal vivo)</td>
+                </tr>
+                <tr>
+                    <td><strong>Età consigliata</strong></td>
+                    <td>Dai 14 anni in su</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- Sezione Prenotazione -->
+        <section id="prenota" style="text-align: center;">
+            <h2>🚨 Siete pronti a entrare?</h2>
+            <p>Raduna la tua squadra e metti alla prova la vostra mente sotto pressione.</p>
+            <p><strong>Telefono:</strong> +39 02 1234567 | <strong>Email:</strong> info@reparto13escape.it</p>
+            <a href="mailto:info@reparto13escape.it?subject=Prenotazione%20Reparto%2013" class="btn">Invia Richiesta di Prenotazione</a>
+        </section>
+
+    </div>
+
+    <!-- Piè di pagina -->
+    <footer>
+        <p>&copy; 2026 Reparto 13 Escape Room - Tutti i diritti riservati.</p>
+    </footer>
+
+</body>
+</html>
+Usa il codice con cautela.
+
+Cosa include questo codice
+
+•
